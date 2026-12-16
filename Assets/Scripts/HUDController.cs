@@ -1,37 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Net;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class HUDController : MonoBehaviour
 {
-    [SerializeField]
-    private List<WordPlacement> _placements;
-
-    [SerializeField]
-    private GameObject _randomizeButton;
-
-    [SerializeField]
-    private GameObject _confirmButton;
-
-    [SerializeField]
-    private GameObject _confirmCluesButton;
-
-    [SerializeField]
-    private TextMeshProUGUI _codeField;
-
-    [SerializeField] 
-    private GameObject _cluesPlacement;
-
-    [SerializeField]
-    private List<CluePlacement> _clueList;
-
-    [SerializeField]
-    private GameObject _codeSelection;
-    
-    [SerializeField]
-    private List<InputCodeField> _codeInputList;
+    [SerializeField] private List<WordPlacement> _placements;
+    [SerializeField] private GameObject _randomizeButton;
+    [SerializeField] private GameObject _confirmButton;
+    [SerializeField] private GameObject _confirmCluesButton;
+    [SerializeField] private TextMeshProUGUI _codeField;
+    [SerializeField] private GameObject _cluesPlacement;
+    [SerializeField] private List<CluePlacement> _clueList;
+    [SerializeField] private GameObject _codeSelection;
+    [SerializeField] private List<InputCodeField> _codeInputList;
+    [SerializeField] private EndGamePopup _endGamePopup;
 
     private GameManager _gameManager;
    
@@ -68,22 +53,26 @@ public class HUDController : MonoBehaviour
     private void SetUpCode()
     {
         _gameManager.CodeManager.GenerateCode(_placements.Count - 1);
-        _codeField.text = "Код: " + _gameManager.CodeManager.GetCode();
+        _codeField.text = "Code: " + _gameManager.CodeManager.GetCode();
     }
 
-    private void CheckCode()
+    private string CheckCode()
     {
-        for (int i = 0; i < _codeInputList.Count; i++)
+        const int DEFAULT_CODE_LENGTH = 3;
+        
+        if (_codeInputList.Count != DEFAULT_CODE_LENGTH) { 
+            return "There are not 3 numbers in code";
+        }
+        
+        for (var i = 0; i < _codeInputList.Count; i++)
         {
             if (_gameManager.CodeManager.Code.CodeList[i] != _codeInputList[i].GetEnteredCode())
             {
-                Debug.Log("HUDController | CheckCode | Code is not correct");
-            }
-           else
-            {
-                Debug.Log("HUDController | CheckCode | Code is correct");
+                return "Code is incorrect";
             }
         }
+        
+        return "Code is correct!";
     }
 
     public void ConfirmClues()
@@ -99,11 +88,11 @@ public class HUDController : MonoBehaviour
 
     public void ConfirmAnswer()
     {
-        foreach(InputCodeField code in _codeInputList)
+        foreach(var code in _codeInputList)
         {
             code.DisableEditing();
         }
-
-        CheckCode();
+        
+        _endGamePopup.Show(CheckCode());
     }
 }
