@@ -6,18 +6,13 @@ public class InputCodeField : MonoBehaviour
     [SerializeField]
     private TMP_InputField _inputCode;
 
-    public int GetEnteredCode()
+    public bool TryGetEnteredCode(out int enteredCode)
     {
-        int number = 0;
-       
-        if (!string.IsNullOrEmpty(_inputCode.text))
-        { 
-            int.TryParse(_inputCode.text, out number);
-        }
-
-        return number;
+        enteredCode = 0;
+        return int.TryParse(_inputCode.text, out enteredCode) &&  enteredCode >= 1 &&  enteredCode <= 4;
+        
     }
-
+    
     public void DisableEditing()
     {
         _inputCode.interactable = false;
