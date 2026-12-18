@@ -12,4 +12,14 @@ public class CluePlacement : MonoBehaviour
     {
         _inputField.interactable = false;
     }
+    
+    public string GetClue()
+    {
+        return _inputField.text.Trim();
+    }
+
+    public void ResetClue()
+    {
+        _inputField.text = ""; _inputField.interactable = true;
+    }
 }
