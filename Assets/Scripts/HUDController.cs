@@ -22,7 +22,16 @@ public class HUDController : MonoBehaviour
     void Start()
     {
         _gameManager = Singleton<GameManager>.instance;
+        _endGamePopup.NewRoundClicked += StartNewRound;
+        _endGamePopup.NewGameClicked += StartNewGame;
     }
+
+    private void OnDestroy()
+    {
+        _endGamePopup.NewRoundClicked -= StartNewRound;
+        _endGamePopup.NewGameClicked -= StartNewGame;
+    }
+    
 
     public void RandomizeAllWords()
     {
@@ -49,6 +58,33 @@ public class HUDController : MonoBehaviour
         _cluesPlacement.SetActive(true);    
     }
 
+    private void ResetRoundUI()
+    {
+        foreach (var clue in _clueList) clue.ResetClue();
+        foreach (var field in _codeInputList) field.ResetField();
+        HideHint();
+        _codeSelection.SetActive(false);
+    }
+
+    private void StartNewRound()
+    {
+        ResetRoundUI();
+        SetUpCode();    // new code, same words
+        _codeField.gameObject.SetActive(true);
+        _cluesPlacement.SetActive(true);
+        _confirmCluesButton.SetActive(true);
+    }
+
+    private void StartNewGame()
+    {
+        ResetRoundUI();
+        _codeField.gameObject.SetActive(false);
+        _cluesPlacement.SetActive(false);
+        _confirmCluesButton.SetActive(true);
+        _gameManager.ConfirmStatus = PlacementsConfirmStatus.None;
+        _randomizeButton.SetActive(true);   // player picks new words
+    }
+    
     private void SetUpCode()
     {
         _gameManager.CodeManager.GenerateCode(_placements.Count - 1);

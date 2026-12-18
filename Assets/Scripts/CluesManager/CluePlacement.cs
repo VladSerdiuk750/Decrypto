@@ -17,4 +17,9 @@ public class CluePlacement : MonoBehaviour
     {
         return _inputField.text.Trim();
     }
+
+    public void ResetClue()
+    {
+        _inputField.text = ""; _inputField.interactable = true;
+    }
 }

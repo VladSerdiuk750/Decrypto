@@ -12,7 +12,11 @@ public class InputCodeField : MonoBehaviour
         return int.TryParse(_inputCode.text, out enteredCode) &&  enteredCode >= 1 &&  enteredCode <= 4;
         
     }
-    
+
+    public void ResetField()
+    {
+        _inputCode.text = ""; _inputCode.interactable = true;
+    }
     public void DisableEditing()
     {
         _inputCode.interactable = false;
