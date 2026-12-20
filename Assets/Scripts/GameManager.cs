@@ -7,8 +7,7 @@ using UnityEngine;
 [Singleton]
 public class GameManager : MonoBehaviour, ISingleton
 {
-    [SerializeField]
-    private HUDController _controller;
+    [SerializeField] private HUDController _controller;
     
     /// <summary>
     /// WordManager field

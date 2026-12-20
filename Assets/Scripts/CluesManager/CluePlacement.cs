@@ -20,6 +20,7 @@ public class CluePlacement : MonoBehaviour
 
     public void ResetClue()
     {
-        _inputField.text = ""; _inputField.interactable = true;
+        _inputField.text = string.Empty;
+        _inputField.interactable = true;
     }
 }

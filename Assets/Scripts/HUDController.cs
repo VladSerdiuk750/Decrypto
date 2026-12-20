@@ -19,7 +19,7 @@ public class HUDController : MonoBehaviour
 
     private GameManager _gameManager;
    
-    void Start()
+    private void Start()
     {
         _gameManager = Singleton<GameManager>.instance;
         _endGamePopup.NewRoundClicked += StartNewRound;
