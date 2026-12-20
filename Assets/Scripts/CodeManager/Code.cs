@@ -15,4 +15,9 @@ public class Code
     {
         _codeList = new List<int>();
     }
+
+    public void ClearCode()
+    {
+        _codeList.Clear();
+    }
 }
