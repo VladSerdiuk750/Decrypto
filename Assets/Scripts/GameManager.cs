@@ -7,8 +7,7 @@ using UnityEngine;
 [Singleton]
 public class GameManager : MonoBehaviour, ISingleton
 {
-    [SerializeField]
-    private HUDController _controller;
+    [SerializeField] private HUDController _controller;
     
     /// <summary>
     /// WordManager field
@@ -24,7 +23,7 @@ public class GameManager : MonoBehaviour, ISingleton
         get => _confirmStatus;
         set
         {
-            if (value != _confirmStatus && value != PlacementsConfirmStatus.None) { _confirmStatus = value; }
+            if (value != _confirmStatus) { _confirmStatus = value; }
         }
     }
 
