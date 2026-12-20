@@ -73,11 +73,20 @@ public class HUDController : MonoBehaviour
         foreach (var clue in _clueList)
         {
             string text = clue.GetClue();
-            if (string.IsNullOrEmpty(text)) { error = UIStrings.HintFillAllClues; return false; }
+            if (string.IsNullOrEmpty(text))
+            {
+                error = UIStrings.HintFillAllClues; return false;
+            }
             foreach (var p in _placements)
                 if (string.Equals(text, p.CurrentWord.word, System.StringComparison.OrdinalIgnoreCase))
-                { error = UIStrings.HintClueIsSecretWord; return false; }
-            if (used.Contains(text.ToLower())) { error = UIStrings.HintCluesMustDiffer; return false; }
+                {
+                    error = UIStrings.HintClueIsSecretWord; return false;
+                }
+
+            if (used.Contains(text.ToLower()))
+            {
+                error = UIStrings.HintCluesMustDiffer; return false;
+            }
             used.Add(text.ToLower());
         }
         return true;
@@ -90,9 +99,14 @@ public class HUDController : MonoBehaviour
         foreach (var field in _codeInputList)
         {
             if (!field.TryGetEnteredCode(out int digit))
-            { error = UIStrings.HintEnterDigits; return false; }
+            {
+                error = UIStrings.HintEnterDigits; return false;
+            }
+
             if (entered.Contains(digit))
-            { error = UIStrings.HintDigitsMustDiffer; return false; }
+            {
+                error = UIStrings.HintDigitsMustDiffer; return false;
+            }
             entered.Add(digit);
         }
         return true;
@@ -125,11 +139,16 @@ public class HUDController : MonoBehaviour
         }
         HideHint();
         
-        foreach (var code in _codeInputList) code.DisableEditing();
+        foreach (var code in _codeInputList)
+        {
+            code.DisableEditing();
+        }
 
         bool isCorrect = true;
         for (int i = 0; i < entered.Count; i++)
+        {
             if (_gameManager.CodeManager.Code.CodeList[i] != entered[i]) isCorrect = false;
+        }
 
         _endGamePopup.Show(isCorrect ? UIStrings.CodeCorrect : UIStrings.CodeIncorrect);
     }
