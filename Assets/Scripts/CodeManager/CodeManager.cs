@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using Unity.VisualScripting;
@@ -29,7 +28,7 @@ public class CodeManager
     public void GenerateCode(int amountOfNumbers)
     {
         // clears previous code and set the available numbers
-        Code.CodeList.Clear();
+        Code.ClearCode();
         _availableNumbers.Clear();
         
         SetAvailableNumbers(amountOfNumbers);
