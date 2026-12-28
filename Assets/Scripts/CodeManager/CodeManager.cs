@@ -27,17 +27,21 @@ public class CodeManager
     /// <param name="amountOfNumbers"></param>
     public void GenerateCode(int amountOfNumbers)
     {
-        // set the availiable numbers
-        SetAvailableNumbers(amountOfNumbers); 
+        // clears previous code and set the available numbers
+        Code.ClearCode();
+        _availableNumbers.Clear();
+        
+        SetAvailableNumbers(amountOfNumbers);
 
-        for (int i = 0; i < amountOfNumbers; i++) 
+        for (int i = 0; i < amountOfNumbers; i++)
         {
             //get a random number from the available list of numbers
             int randomNumberOfCode = _availableNumbers[UnityEngine.Random.Range(0, _availableNumbers.Count)];
 
             //add this number to our list of code 
             Code.CodeList.Add(randomNumberOfCode);
-            //remove it from availiables to avoid getting the same number
+
+            //remove it from availables to avoid getting the same number
             _availableNumbers.Remove(randomNumberOfCode);
         }
     }
