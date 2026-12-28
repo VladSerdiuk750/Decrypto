@@ -16,12 +16,18 @@ public class HUDController : MonoBehaviour
     [SerializeField] private List<InputCodeField> _codeInputList;
     [SerializeField] private EndGamePopup _endGamePopup;
     [SerializeField] private TextMeshProUGUI _hintText;
-
+    [SerializeField] private TextMeshProUGUI _miscommunicationText;
+    [SerializeField] private HintHistoryPanel _hintHistory;
+    
     private GameManager _gameManager;
+    
+    private const int MaxMiscommunications = 2;
+    private int _miscommunications = 0;
    
     private void Start()
     {
         _gameManager = Singleton<GameManager>.instance;
+        UpdateMiscommunicationText();
         _endGamePopup.NewRoundClicked += StartNewRound;
         _endGamePopup.NewGameClicked += StartNewGame;
     }
@@ -32,7 +38,7 @@ public class HUDController : MonoBehaviour
         _endGamePopup.NewGameClicked -= StartNewGame;
     }
     
-
+    
     public void RandomizeAllWords()
     {
         _gameManager.WordDictionaryManager.ClearCurrentWords();
@@ -58,6 +64,18 @@ public class HUDController : MonoBehaviour
         _cluesPlacement.SetActive(true);    
     }
 
+    private void SaveHintsToHistory()
+    {
+        List<int> code = _gameManager.CodeManager.Code.CodeList;
+
+        for (var i = 0; i < _clueList.Count; i++)
+        {
+            // Hint number i belongs to word number code[i]
+            _hintHistory.AddHint(code[i], _clueList[i].GetClue());
+            
+        }
+    }
+    
     private void ResetRoundUI()
     {
         foreach (var clue in _clueList) clue.ResetClue();
@@ -78,6 +96,9 @@ public class HUDController : MonoBehaviour
     private void StartNewGame()
     {
         ResetRoundUI();
+        _miscommunications = 0;
+        _hintHistory.Clear();
+        UpdateMiscommunicationText();
         _codeField.gameObject.SetActive(false);
         _cluesPlacement.SetActive(false);
         _confirmCluesButton.SetActive(true);
@@ -89,6 +110,12 @@ public class HUDController : MonoBehaviour
     {
         _gameManager.CodeManager.GenerateCode(_placements.Count - 1);
         _codeField.text = UIStrings.CodeLabel + _gameManager.CodeManager.GetCode();
+    }
+
+    private void UpdateMiscommunicationText()
+    {
+        _miscommunicationText.text = UIStrings.MiscommunicationLabel + _miscommunications + "/" + MaxMiscommunications;
+        _miscommunicationText.color = _miscommunications > 0 ? Color.red : Color.green;
     }
 
     private void ShowHint(string text)
@@ -161,12 +188,36 @@ public class HUDController : MonoBehaviour
         }
         HideHint();
         
-        foreach (var code in _codeInputList) code.DisableEditing();
+        foreach (var code in _codeInputList)
+        {
+            code.DisableEditing();
+        }
 
         bool isCorrect = true;
         for (int i = 0; i < entered.Count; i++)
-            if (_gameManager.CodeManager.Code.CodeList[i] != entered[i]) isCorrect = false;
+        {
+            if (_gameManager.CodeManager.Code.CodeList[i] != entered[i])
+            {
+                isCorrect = false;
+            }
+        }
 
+        SaveHintsToHistory();
+        
+        if (!isCorrect)
+        {
+            _miscommunications++;
+            UpdateMiscommunicationText();
+        }
+
+        if (_miscommunications >= MaxMiscommunications)
+        {
+            _endGamePopup.SetNewRoundVisible(false);
+            _endGamePopup.Show(UIStrings.LostByMiscommunication);
+            return;
+        }
+
+        _endGamePopup.SetNewRoundVisible(true);
         _endGamePopup.Show(isCorrect ? UIStrings.CodeCorrect : UIStrings.CodeIncorrect);
     }
 }

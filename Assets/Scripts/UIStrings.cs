@@ -21,4 +21,8 @@ public static class UIStrings
     // End of round popup (for the round loop card)
     public const string NewGame = "Нова гра";
     public const string NewRound = "Новий раунд";
+    
+    // Miscommunication tokens
+    public const string MiscommunicationLabel = "Непорозуміння: ";
+    public const string LostByMiscommunication = "Поразка! Ви двічі не відгадали свій код.";
 }
