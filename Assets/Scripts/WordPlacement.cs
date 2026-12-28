@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -34,12 +35,17 @@ public class WordPlacement : MonoBehaviour
 
     private GameManager _gameManager;
 
-    void Start()
+    private void OnEnable()
     {
         _gameManager = Singleton<GameManager>.instance;
         _gameManager.OnConfirmStatusChanged += ChangeButtonInteractability;
     }
-
+    
+    private void OnDestroy()
+    {
+        _gameManager.OnConfirmStatusChanged -= ChangeButtonInteractability;
+    }
+    
     public void AssignWord(Word word) 
     {
         _currentWord = word;
