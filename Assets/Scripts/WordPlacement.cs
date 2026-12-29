@@ -8,29 +8,13 @@ using UnityEngine.UI;
 
 public class WordPlacement : MonoBehaviour
 {
-    /// <summary>
-    /// Main word textfield object
-    /// </summary>
-    [SerializeField]
-    private TextMeshProUGUI _textField;
-
-    /// <summary>
-    /// Sequence number textfield object 
-    /// </summary>
-    [SerializeField]
-    private TextMeshProUGUI _sequenceNumber;
-
-    /// <summary>
-    /// Id textfield object
-    /// </summary>
-    [SerializeField]
-    private TextMeshProUGUI _id;
-
-    [SerializeField]
-    private Button _placementButton;
+    [SerializeField] private TextMeshProUGUI _textField;
+    [SerializeField] private TextMeshProUGUI _sequenceNumber;
+    [SerializeField] private TextMeshProUGUI _id;
+    [SerializeField] private Button _placementButton;
 
     private Word _currentWord;
-
+    
     public Word CurrentWord => _currentWord; 
 
     private GameManager _gameManager;

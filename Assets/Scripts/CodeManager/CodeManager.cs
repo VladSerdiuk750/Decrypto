@@ -22,12 +22,12 @@ public class CodeManager
     }
 
     /// <summary>
-    /// Funcion which create a list of random allowed numbers
+    /// Function which create a list of random allowed numbers
     /// </summary>
     /// <param name="amountOfNumbers"></param>
     public void GenerateCode(int amountOfNumbers)
     {
-        // set the availiable numbers
+        // set the available numbers
         SetAvailableNumbers(amountOfNumbers); 
 
         for (int i = 0; i < amountOfNumbers; i++) 
@@ -37,13 +37,13 @@ public class CodeManager
 
             //add this number to our list of code 
             Code.CodeList.Add(randomNumberOfCode);
-            //remove it from availiables to avoid getting the same number
+            //remove it from available to avoid getting the same number
             _availableNumbers.Remove(randomNumberOfCode);
         }
     }
 
     /// <summary>
-    /// Fuction which create a list of available numbers(from 1 to the highest availible number in order of increase)
+    /// Function which create a list of available numbers(from 1 to the highest available number in order of increase)
     /// </summary>
     public void SetAvailableNumbers(int amountOfNumbers)
     {
